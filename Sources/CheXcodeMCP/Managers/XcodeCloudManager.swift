@@ -1,15 +1,15 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct CiProductAttributes: Decodable {
+struct CiProductAttributes: Decodable, Sendable {
     let name: String?
     let createdDate: Date?
     let productType: String?
 }
 
-struct CiWorkflowAttributes: Decodable {
+struct CiWorkflowAttributes: Decodable, Sendable {
     let name: String?
     let description: String?
     let lastModifiedDate: Date?
@@ -17,7 +17,7 @@ struct CiWorkflowAttributes: Decodable {
     let isLockedForEditing: Bool?
 }
 
-struct CiBuildRunAttributes: Decodable {
+struct CiBuildRunAttributes: Decodable, Sendable {
     let number: Int?
     let createdDate: Date?
     let startedDate: Date?
@@ -27,13 +27,13 @@ struct CiBuildRunAttributes: Decodable {
     let sourceCommit: CiSourceCommit?
 }
 
-struct CiSourceCommit: Decodable {
+struct CiSourceCommit: Decodable, Sendable {
     let commitSha: String?
     let message: String?
     let author: CiAuthor?
 }
 
-struct CiAuthor: Decodable {
+struct CiAuthor: Decodable, Sendable {
     let displayName: String?
 }
 

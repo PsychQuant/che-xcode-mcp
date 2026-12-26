@@ -20,7 +20,7 @@ actor ASCClient {
     // MARK: - Public API
 
     /// GET request returning a single resource
-    func get<T: Decodable>(
+    func get<T: Decodable & Sendable>(
         path: String,
         queryItems: [URLQueryItem] = []
     ) async throws -> ASCResponse<T> {
@@ -29,7 +29,7 @@ actor ASCClient {
     }
 
     /// GET request returning a single resource that may be null (e.g., unlinked build)
-    func getOptional<T: Decodable>(
+    func getOptional<T: Decodable & Sendable>(
         path: String,
         queryItems: [URLQueryItem] = []
     ) async throws -> T? {
@@ -39,7 +39,7 @@ actor ASCClient {
     }
 
     /// GET request returning a list of resources
-    func getList<T: Decodable>(
+    func getList<T: Decodable & Sendable>(
         path: String,
         queryItems: [URLQueryItem] = []
     ) async throws -> ASCListResponse<T> {
@@ -48,7 +48,7 @@ actor ASCClient {
     }
 
     /// GET request with automatic pagination — fetches all pages
-    func getAllPages<T: Decodable>(
+    func getAllPages<T: Decodable & Sendable>(
         path: String,
         queryItems: [URLQueryItem] = [],
         maxPages: Int = 10
@@ -78,7 +78,7 @@ actor ASCClient {
     }
 
     /// POST request with JSON body
-    func post<T: Decodable>(
+    func post<T: Decodable & Sendable>(
         path: String,
         body: [String: Any]
     ) async throws -> ASCResponse<T> {
@@ -88,7 +88,7 @@ actor ASCClient {
     }
 
     /// PATCH request with JSON body
-    func patch<T: Decodable>(
+    func patch<T: Decodable & Sendable>(
         path: String,
         body: [String: Any]
     ) async throws -> ASCResponse<T> {

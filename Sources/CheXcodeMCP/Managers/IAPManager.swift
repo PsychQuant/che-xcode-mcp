@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct InAppPurchaseV2Attributes: Decodable {
+struct InAppPurchaseV2Attributes: Decodable, Sendable {
     let name: String?
     let productId: String?
     let inAppPurchaseType: String?
@@ -12,11 +12,11 @@ struct InAppPurchaseV2Attributes: Decodable {
     let contentHosting: Bool?
 }
 
-struct InAppPurchaseSubmissionAttributes: Decodable {
+struct InAppPurchaseSubmissionAttributes: Decodable, Sendable {
     // Minimal — mostly relationship-based
 }
 
-struct InAppPurchaseLocalizationAttributes: Decodable {
+struct InAppPurchaseLocalizationAttributes: Decodable, Sendable {
     let locale: String?
     let name: String?
     let description: String?

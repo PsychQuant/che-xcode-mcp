@@ -1,22 +1,22 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct TerritoryAttributes: Decodable {
+struct TerritoryAttributes: Decodable, Sendable {
     let currency: String?
 }
 
-struct AppPricePointAttributes: Decodable {
+struct AppPricePointAttributes: Decodable, Sendable {
     let customerPrice: String?
     let proceeds: String?
 }
 
-struct AppPriceScheduleAttributes: Decodable {
+struct AppPriceScheduleAttributes: Decodable, Sendable {
     // minimal — most data is in relationships
 }
 
-struct AppAvailabilityAttributes: Decodable {
+struct AppAvailabilityAttributes: Decodable, Sendable {
     let availableInNewTerritories: Bool?
 }
 

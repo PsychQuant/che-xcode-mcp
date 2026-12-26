@@ -1,19 +1,19 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct AnalyticsReportRequestAttributes: Decodable {
+struct AnalyticsReportRequestAttributes: Decodable, Sendable {
     let accessType: String?
     let stoppedDueToInactivity: Bool?
 }
 
-struct AnalyticsReportInstanceAttributes: Decodable {
+struct AnalyticsReportInstanceAttributes: Decodable, Sendable {
     let granularity: String?
     let processingDate: String?
 }
 
-struct AnalyticsReportSegmentAttributes: Decodable {
+struct AnalyticsReportSegmentAttributes: Decodable, Sendable {
     let checksum: String?
     let sizeInBytes: Int?
     let url: String?

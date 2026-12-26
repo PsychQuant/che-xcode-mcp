@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct CertificateAttributes: Decodable {
+struct CertificateAttributes: Decodable, Sendable {
     let name: String?
     let certificateType: String?
     let displayName: String?
@@ -12,7 +12,7 @@ struct CertificateAttributes: Decodable {
     let serialNumber: String?
 }
 
-struct DeviceAttributes: Decodable {
+struct DeviceAttributes: Decodable, Sendable {
     let name: String?
     let platform: String?
     let udid: String?
@@ -22,14 +22,14 @@ struct DeviceAttributes: Decodable {
     let addedDate: Date?
 }
 
-struct BundleIdAttributes: Decodable {
+struct BundleIdAttributes: Decodable, Sendable {
     let name: String?
     let identifier: String?
     let platform: String?
     let seedId: String?
 }
 
-struct ProfileAttributes: Decodable {
+struct ProfileAttributes: Decodable, Sendable {
     let name: String?
     let profileType: String?
     let profileState: String?

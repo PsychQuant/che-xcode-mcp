@@ -1,10 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 /// MCP Server routing tool calls to domain Managers via ToolProvider protocol.
-class CheXcodeMCPServer {
+final class CheXcodeMCPServer: Sendable {
     private let server: Server
-    private let transport: StdioTransport
     private let providers: [String: any ToolProvider]
     private let allTools: [Tool]
 
@@ -68,14 +67,13 @@ class CheXcodeMCPServer {
             instructions: Self.serverInstructions,
             capabilities: .init(tools: .init())
         )
-        transport = StdioTransport()
 
         await registerHandlers()
     }
 
-    func run() async throws {
-        try await server.start(transport: transport)
-        await server.waitUntilCompleted()
+    /// Serves standard input and output until the input ends, and then ends the process.
+    func run() async -> Never {
+        await StdioServer.run(server)
     }
 
     // MARK: - Server Instructions
@@ -169,11 +167,11 @@ class CheXcodeMCPServer {
     // MARK: - Handler Registration
 
     private func registerHandlers() async {
-        await server.withMethodHandler(ListTools.self) { [allTools] _ in
+        await server.setHandler(for: ListTools.self) { [allTools] _, _ in
             ListTools.Result(tools: allTools)
         }
 
-        await server.withMethodHandler(CallTool.self) { [weak self] params in
+        await server.setHandler(for: CallTool.self) { [weak self] params, _ in
             guard let self else {
                 return CallTool.Result(content: [.text("Server unavailable")], isError: true)
             }

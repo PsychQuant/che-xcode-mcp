@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct CustomerReviewAttributes: Decodable {
+struct CustomerReviewAttributes: Decodable, Sendable {
     let rating: Int?
     let title: String?
     let body: String?
@@ -12,13 +12,13 @@ struct CustomerReviewAttributes: Decodable {
     let territory: String?
 }
 
-struct CustomerReviewResponseAttributes: Decodable {
+struct CustomerReviewResponseAttributes: Decodable, Sendable {
     let responseBody: String?
     let lastModifiedDate: Date?
     let state: String?
 }
 
-struct AppStoreVersionSubmissionAttributes: Decodable {
+struct AppStoreVersionSubmissionAttributes: Decodable, Sendable {
     // This resource has no attributes in the API
 }
 

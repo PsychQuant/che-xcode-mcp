@@ -70,9 +70,9 @@ Add to `~/.claude/settings.json`:
 ## Technical Details
 
 - **Version**: 0.3.0
-- **Platform**: macOS 14.0+
-- **Language**: Swift 5.9
-- **MCP SDK**: [swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) 0.10.x
+- **Platform**: macOS 15+ (0.3.0 is the last version for macOS 14)
+- **Language**: Swift 6
+- **MCP SDK**: [swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) 1.x
 - **Auth**: ES256 JWT (App Store Connect API)
 - **Binary**: Universal (arm64 + x86_64)
 

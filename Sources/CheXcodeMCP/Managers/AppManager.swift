@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct AppAttributes: Decodable {
+struct AppAttributes: Decodable, Sendable {
     let name: String?
     let bundleId: String?
     let sku: String?
@@ -11,7 +11,7 @@ struct AppAttributes: Decodable {
     let contentRightsDeclaration: String?
 }
 
-struct AppInfoAttributes: Decodable {
+struct AppInfoAttributes: Decodable, Sendable {
     let appStoreState: String?
     let appStoreAgeRating: String?
     let brazilAgeRating: String?

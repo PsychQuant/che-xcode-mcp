@@ -1,5 +1,5 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 if CommandLine.arguments.contains("--version") || CommandLine.arguments.contains("-v") {
     print(AppVersion.versionString)
@@ -12,4 +12,4 @@ if CommandLine.arguments.contains("--help") || CommandLine.arguments.contains("-
 }
 
 let server = try await CheXcodeMCPServer()
-try await server.run()
+await server.run()

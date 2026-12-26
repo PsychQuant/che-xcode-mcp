@@ -1,10 +1,10 @@
 import CryptoKit
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct AppStoreVersionAttributes: Decodable {
+struct AppStoreVersionAttributes: Decodable, Sendable {
     let versionString: String?
     let platform: String?
     let appStoreState: String?
@@ -14,7 +14,7 @@ struct AppStoreVersionAttributes: Decodable {
     let createdDate: Date?
 }
 
-struct AppStoreVersionLocalizationAttributes: Decodable {
+struct AppStoreVersionLocalizationAttributes: Decodable, Sendable {
     let locale: String?
     let description: String?
     let keywords: String?
@@ -24,14 +24,14 @@ struct AppStoreVersionLocalizationAttributes: Decodable {
     let supportUrl: String?
 }
 
-struct AppStoreVersionPhasedReleaseAttributes: Decodable {
+struct AppStoreVersionPhasedReleaseAttributes: Decodable, Sendable {
     let phasedReleaseState: String?
     let startDate: Date?
     let totalPauseDuration: Int?
     let currentDayNumber: Int?
 }
 
-struct AppStoreReviewDetailAttributes: Decodable {
+struct AppStoreReviewDetailAttributes: Decodable, Sendable {
     let contactFirstName: String?
     let contactLastName: String?
     let contactPhone: String?
@@ -42,7 +42,7 @@ struct AppStoreReviewDetailAttributes: Decodable {
     let notes: String?
 }
 
-struct AgeRatingDeclarationAttributes: Decodable {
+struct AgeRatingDeclarationAttributes: Decodable, Sendable {
     let alcoholTobaccoOrDrugUseOrReferences: String?
     let contests: String?
     let gambling: Bool?
@@ -62,18 +62,18 @@ struct AgeRatingDeclarationAttributes: Decodable {
     let gamblingAndContests: Bool?
 }
 
-struct AppScreenshotSetAttributes: Decodable {
+struct AppScreenshotSetAttributes: Decodable, Sendable {
     let screenshotDisplayType: String?
 }
 
-struct AppScreenshotAttributes: Decodable {
+struct AppScreenshotAttributes: Decodable, Sendable {
     let fileSize: Int?
     let fileName: String?
     let sourceFileChecksum: String?
 }
 
 /// Extended screenshot attributes including upload operations (returned by POST /v1/appScreenshots)
-struct AppScreenshotUploadAttributes: Decodable {
+struct AppScreenshotUploadAttributes: Decodable, Sendable {
     let fileSize: Int?
     let fileName: String?
     let sourceFileChecksum: String?
@@ -81,7 +81,7 @@ struct AppScreenshotUploadAttributes: Decodable {
     let assetDeliveryState: ASCAssetDeliveryState?
 }
 
-struct ASCUploadOperation: Decodable {
+struct ASCUploadOperation: Decodable, Sendable {
     let method: String?
     let url: String?
     let length: Int?
@@ -89,22 +89,22 @@ struct ASCUploadOperation: Decodable {
     let requestHeaders: [ASCUploadHeader]?
 }
 
-struct ASCUploadHeader: Decodable {
+struct ASCUploadHeader: Decodable, Sendable {
     let name: String?
     let value: String?
 }
 
-struct ASCAssetDeliveryState: Decodable {
+struct ASCAssetDeliveryState: Decodable, Sendable {
     let state: String?
     let errors: [ASCAssetError]?
 }
 
-struct ASCAssetError: Decodable {
+struct ASCAssetError: Decodable, Sendable {
     let code: String?
     let description: String?
 }
 
-struct AppStoreVersionReleaseRequestAttributes: Decodable {
+struct AppStoreVersionReleaseRequestAttributes: Decodable, Sendable {
     // This resource has no significant attributes
 }
 

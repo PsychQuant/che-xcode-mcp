@@ -1,21 +1,21 @@
 import Foundation
 
 /// JSON:API response envelope for single resource
-struct ASCResponse<T: Decodable>: Decodable {
+struct ASCResponse<T: Decodable & Sendable>: Decodable, Sendable {
     let data: T
     let links: ASCPageLinks?
     let included: [ASCIncludedResource]?
 }
 
 /// JSON:API response envelope for single resource that may be null (e.g., unlinked build, missing review detail)
-struct ASCOptionalResponse<T: Decodable>: Decodable {
+struct ASCOptionalResponse<T: Decodable & Sendable>: Decodable, Sendable {
     let data: T?
     let links: ASCPageLinks?
     let included: [ASCIncludedResource]?
 }
 
 /// JSON:API response envelope for resource list
-struct ASCListResponse<T: Decodable>: Decodable {
+struct ASCListResponse<T: Decodable & Sendable>: Decodable, Sendable {
     let data: [T]
     let links: ASCPageLinks?
     let included: [ASCIncludedResource]?
@@ -23,31 +23,31 @@ struct ASCListResponse<T: Decodable>: Decodable {
 }
 
 /// Pagination links
-struct ASCPageLinks: Decodable {
+struct ASCPageLinks: Decodable, Sendable {
     let `self`: String?
     let next: String?
     let first: String?
 }
 
 /// Generic included resource
-struct ASCIncludedResource: Decodable {
+struct ASCIncludedResource: Decodable, Sendable {
     let type: String
     let id: String
     let attributes: [String: AnyCodable]?
 }
 
 /// Meta information
-struct ASCMeta: Decodable {
+struct ASCMeta: Decodable, Sendable {
     let paging: ASCPaging?
 }
 
-struct ASCPaging: Decodable {
+struct ASCPaging: Decodable, Sendable {
     let total: Int?
     let limit: Int?
 }
 
 /// JSON:API resource object
-struct ASCResource<Attrs: Decodable>: Decodable {
+struct ASCResource<Attrs: Decodable & Sendable>: Decodable, Sendable {
     let type: String
     let id: String
     let attributes: Attrs?
@@ -55,12 +55,12 @@ struct ASCResource<Attrs: Decodable>: Decodable {
 }
 
 /// JSON:API relationship
-struct ASCRelationship: Decodable {
+struct ASCRelationship: Decodable, Sendable {
     let data: ASCRelationshipData?
     let links: ASCRelationshipLinks?
 }
 
-enum ASCRelationshipData: Decodable {
+enum ASCRelationshipData: Decodable, Sendable {
     case single(ASCResourceIdentifier)
     case many([ASCResourceIdentifier])
 
@@ -79,18 +79,18 @@ enum ASCRelationshipData: Decodable {
     }
 }
 
-struct ASCResourceIdentifier: Decodable {
+struct ASCResourceIdentifier: Decodable, Sendable {
     let type: String
     let id: String
 }
 
-struct ASCRelationshipLinks: Decodable {
+struct ASCRelationshipLinks: Decodable, Sendable {
     let related: String?
     let `self`: String?
 }
 
 /// JSON:API error response
-struct ASCErrorResponse: Decodable {
+struct ASCErrorResponse: Decodable, Sendable {
     let errors: [ASCAPIError]
 }
 
@@ -107,8 +107,8 @@ struct ASCAPIError: Decodable, LocalizedError {
 }
 
 /// Type-erased Codable for dynamic JSON values
-struct AnyCodable: Decodable {
-    let value: Any
+struct AnyCodable: Decodable, Sendable {
+    let value: any Sendable
 
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

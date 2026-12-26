@@ -2,7 +2,7 @@ import Foundation
 
 /// Centralized version management
 enum AppVersion {
-    static let current = "0.4.0"
+    static let current = "0.5.0"
     static let name = "CheXcodeMCP"
     static let displayName = "App Store Connect + Local Xcode MCP Server"
 

@@ -1,5 +1,5 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Local Xcode operations: build, deploy, device management, diagnostics.
 /// No App Store Connect API needed — purely shell commands.

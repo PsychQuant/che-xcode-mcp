@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- MCP 2026-07-28, next to the older versions.
+
+### Changed
+
+- **macOS 15 is required**, because swift-sdk 1.0 needs it. 0.3.0 is the last version for macOS 14.
+- An idle server no longer wakes up. It used to look for input every 10 ms, once for each open client session.
+- swift-sdk 1.x through [che-mcp-kit-swift](https://github.com/PsychQuant/che-mcp-kit-swift), and Swift 6 language mode. Building needs Swift 6.2.3.
+
 ## [0.3.0] - 2026-02-18
 
 ### Added (13 new submission automation tools)

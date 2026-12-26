@@ -1,22 +1,22 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct PerfPowerMetricAttributes: Decodable {
+struct PerfPowerMetricAttributes: Decodable, Sendable {
     let metricType: String?
     let platform: String?
     let deviceType: String?
 }
 
-struct DiagnosticSignatureAttributes: Decodable {
+struct DiagnosticSignatureAttributes: Decodable, Sendable {
     let diagnosticType: String?
     let signature: String?
     let weight: Double?
     let insight: String?
 }
 
-struct DiagnosticLogAttributes: Decodable {
+struct DiagnosticLogAttributes: Decodable, Sendable {
     // Logs are typically raw — the URL is in relationships
 }
 

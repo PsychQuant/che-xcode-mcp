@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct BuildAttributes: Decodable {
+struct BuildAttributes: Decodable, Sendable {
     let version: String?
     let uploadedDate: Date?
     let processingState: String?
@@ -12,7 +12,7 @@ struct BuildAttributes: Decodable {
     let expirationDate: Date?
 }
 
-struct BetaTesterAttributes: Decodable {
+struct BetaTesterAttributes: Decodable, Sendable {
     let firstName: String?
     let lastName: String?
     let email: String?
@@ -20,7 +20,7 @@ struct BetaTesterAttributes: Decodable {
     let state: String?
 }
 
-struct BetaGroupAttributes: Decodable {
+struct BetaGroupAttributes: Decodable, Sendable {
     let name: String?
     let isInternalGroup: Bool?
     let publicLinkEnabled: Bool?
@@ -29,24 +29,24 @@ struct BetaGroupAttributes: Decodable {
     let feedbackEnabled: Bool?
 }
 
-struct BetaBuildLocalizationAttributes: Decodable {
+struct BetaBuildLocalizationAttributes: Decodable, Sendable {
     let whatsNew: String?
     let locale: String?
 }
 
-struct BetaAppReviewSubmissionAttributes: Decodable {
+struct BetaAppReviewSubmissionAttributes: Decodable, Sendable {
     let betaReviewState: String?
     let submittedDate: Date?
 }
 
-struct BetaFeedbackScreenshotImage: Decodable {
+struct BetaFeedbackScreenshotImage: Decodable, Sendable {
     let url: String?
     let width: Int?
     let height: Int?
     let expirationDate: Date?
 }
 
-struct BetaFeedbackScreenshotAttributes: Decodable {
+struct BetaFeedbackScreenshotAttributes: Decodable, Sendable {
     let createdDate: Date?
     let comment: String?
     let email: String?
@@ -59,7 +59,7 @@ struct BetaFeedbackScreenshotAttributes: Decodable {
     let screenshots: [BetaFeedbackScreenshotImage]?
 }
 
-struct BetaFeedbackCrashAttributes: Decodable {
+struct BetaFeedbackCrashAttributes: Decodable, Sendable {
     let createdDate: Date?
     let comment: String?
     let email: String?
@@ -691,14 +691,14 @@ actor TestFlightManager: ToolProvider {
 
     private func intValue(_ args: [String: Value], _ key: String) -> Int? {
         if let v = args[key] {
-            return Int(v, strict: false)
+            return v.lenientInt
         }
         return nil
     }
 
     private func boolValue(_ args: [String: Value], _ key: String) -> Bool? {
         if let v = args[key] {
-            return Bool(v, strict: false)
+            return v.lenientBool
         }
         return nil
     }

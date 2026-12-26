@@ -1,13 +1,13 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct AppClipAttributes: Decodable {
+struct AppClipAttributes: Decodable, Sendable {
     let bundleId: String?
 }
 
-struct AppClipDefaultExperienceAttributes: Decodable {
+struct AppClipDefaultExperienceAttributes: Decodable, Sendable {
     let action: String?
 }
 

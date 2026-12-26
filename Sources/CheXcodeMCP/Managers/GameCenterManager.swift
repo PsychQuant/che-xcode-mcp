@@ -1,21 +1,21 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct GameCenterDetailAttributes: Decodable {
+struct GameCenterDetailAttributes: Decodable, Sendable {
     let arcadeEnabled: Bool?
     let challengeEnabled: Bool?
 }
 
-struct GameCenterLeaderboardAttributes: Decodable {
+struct GameCenterLeaderboardAttributes: Decodable, Sendable {
     let referenceName: String?
     let vendorIdentifier: String?
     let defaultFormatter: String?
     let submissionType: String?
 }
 
-struct GameCenterAchievementAttributes: Decodable {
+struct GameCenterAchievementAttributes: Decodable, Sendable {
     let referenceName: String?
     let vendorIdentifier: String?
     let points: Int?

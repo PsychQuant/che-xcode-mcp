@@ -1,9 +1,9 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct UserAttributes: Decodable {
+struct UserAttributes: Decodable, Sendable {
     let username: String?
     let firstName: String?
     let lastName: String?
@@ -13,7 +13,7 @@ struct UserAttributes: Decodable {
     let provisioningAllowed: Bool?
 }
 
-struct UserInvitationAttributes: Decodable {
+struct UserInvitationAttributes: Decodable, Sendable {
     let email: String?
     let firstName: String?
     let lastName: String?

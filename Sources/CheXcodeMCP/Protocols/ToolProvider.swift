@@ -1,5 +1,5 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Protocol for modular tool providers. Each domain Manager implements this.
 protocol ToolProvider: Actor {

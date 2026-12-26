@@ -1,13 +1,13 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 // MARK: - ASC Attribute Models
 
-struct SubscriptionGroupAttributes: Decodable {
+struct SubscriptionGroupAttributes: Decodable, Sendable {
     let referenceName: String?
 }
 
-struct SubscriptionAttributes: Decodable {
+struct SubscriptionAttributes: Decodable, Sendable {
     let name: String?
     let productId: String?
     let familySharable: Bool?
@@ -17,18 +17,18 @@ struct SubscriptionAttributes: Decodable {
     let groupLevel: Int?
 }
 
-struct SubscriptionLocalizationAttributes: Decodable {
+struct SubscriptionLocalizationAttributes: Decodable, Sendable {
     let locale: String?
     let name: String?
     let description: String?
 }
 
-struct SubscriptionPriceAttributes: Decodable {
+struct SubscriptionPriceAttributes: Decodable, Sendable {
     let startDate: String?
     let preserved: Bool?
 }
 
-struct SubscriptionPricePointAttributes: Decodable {
+struct SubscriptionPricePointAttributes: Decodable, Sendable {
     let customerPrice: String?
     let proceeds: String?
 }

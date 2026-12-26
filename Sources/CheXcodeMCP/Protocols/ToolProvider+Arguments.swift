@@ -1,5 +1,5 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Shared argument extraction helpers for all ToolProvider implementations.
 extension ToolProvider {
@@ -16,14 +16,14 @@ extension ToolProvider {
 
     func intValue(_ args: [String: Value], _ key: String) -> Int? {
         if let v = args[key] {
-            return Int(v, strict: false)
+            return v.lenientInt
         }
         return nil
     }
 
     func boolValue(_ args: [String: Value], _ key: String) -> Bool? {
         if let v = args[key] {
-            return Bool(v, strict: false)
+            return v.lenientBool
         }
         return nil
     }

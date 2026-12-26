@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "che-xcode-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "App Store Connect + Local Xcode MCP Server — 130 tools: ASC API, TestFlight, builds, provisioning, crash logs, plus local build/deploy/debug",
   "author": {
     "name": "Che Cheng"
